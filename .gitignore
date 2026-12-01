@@ -1,0 +1,17 @@
+# Python
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+token.json
+
+.DS_Store
+Thumbs.db
