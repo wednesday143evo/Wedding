@@ -162,6 +162,18 @@ h2 { color: var(--burgundy); font: 400 clamp(35px, 4vw, 53px)/1.18 var(--serif);
 .step h3 { margin-bottom: 8px; color: var(--burgundy); font: 21px var(--serif); }
 .step p { max-width: 220px; margin: auto; color: var(--muted); font-size: 10px; line-height: 1.8; }
 
+.wedding-upload { padding-top: 77px; padding-bottom: 82px; background: #f4ece4; }
+.wedding-upload .section-kicker { margin-bottom: 22px; }
+.wedding-upload-card { width: min(100%, 590px); margin: 0 auto; padding: 37px clamp(22px, 6vw, 58px); background: var(--paper); box-shadow: 0 15px 44px rgba(62, 38, 34, .08); text-align: center; }
+.wedding-upload-card .eyebrow { margin-bottom: 10px; }
+.wedding-upload-card h2 { margin-bottom: 10px; font-size: clamp(32px, 4vw, 43px); }
+.wedding-upload-card h2 em { color: var(--gold); }
+.wedding-upload-copy { max-width: 390px; margin: 0 auto 20px; color: var(--muted); font-size: 10px; line-height: 1.8; }
+.wedding-upload-zone { margin-bottom: 12px; }
+.wedding-upload-status { min-height: 14px; margin: 10px 0 0; color: #a33e3e; font-size: 9px; line-height: 1.55; }
+.wedding-upload-status:empty { display: none; }
+.wedding-upload-status[data-state="ok"] { color: #38764d; }
+
 .finder-section { position: relative; overflow: hidden; padding: 83px 22px 94px; color: var(--paper); background: var(--wine); }
 .finder-section::before, .finder-section::after { position: absolute; width: 360px; height: 360px; border: 1px solid rgba(214, 189, 139, .12); border-radius: 50%; content: ""; }
 .finder-section::before { top: -215px; left: -140px; box-shadow: 0 0 0 25px rgba(214, 189, 139, .025), 0 0 0 50px rgba(214, 189, 139, .025); }
@@ -310,6 +322,8 @@ h2 { color: var(--burgundy); font: 400 clamp(35px, 4vw, 53px)/1.18 var(--serif);
   .step-icon { grid-row: span 2; margin: 0; }
   .step h3 { margin: 0 0 4px; font-size: 19px; }
   .step p { max-width: none; margin: 0; }
+  .wedding-upload { padding-top: 58px; padding-bottom: 62px; }
+  .wedding-upload-card { padding-top: 30px; padding-bottom: 30px; }
   .finder-section { padding-top: 65px; padding-bottom: 66px; }
   .finder-decoration { top: 100px; left: -9%; font-size: 78px; }
   .flow-card { padding-right: 20px; padding-left: 20px; }

@@ -1,3 +1,4 @@
+const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby8de-EqkoWKOGJqxsr5kKfkKtIiGOTEUx4VbfOkxloE7Mdam_LZ2EoJzdf6oRm92s/exec";
 const apiBaseUrl = window.WEDDING_FINDER_API_URL || window.location.origin;
 const menuToggle = document.querySelector("#menu-toggle");
 const nav = document.querySelector("#primary-nav");
@@ -18,6 +19,10 @@ const galleryDownloadAll = document.querySelector("#gallery-download-all");
 const photoPreviewDialog = document.querySelector("#photo-preview-dialog");
 const photoPreviewStatus = document.querySelector("#photo-preview-status");
 const photoPreviewFullImage = document.querySelector("#photo-preview-image");
+const weddingPhotoInput = document.querySelector("#wedding-photo-files");
+const weddingPhotoUploadButton = document.querySelector("#wedding-photo-upload");
+const weddingPhotoSelection = document.querySelector("#wedding-photo-selection");
+const weddingPhotoStatus = document.querySelector("#wedding-photo-status");
 
 let publicConfig = null;
 let accessToken = createGuestAccessKey();
@@ -28,6 +33,77 @@ let galleryThreshold = null;
 let galleryZipUrl = null;
 let cameraStream = null;
 const GALLERY_PAGE_SIZE = 24;
+
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => {
+      if (typeof reader.result !== "string") {
+        reject(new Error(`Could not read ${file.name} as an image.`));
+        return;
+      }
+      resolve(reader.result);
+    });
+    reader.addEventListener("error", () => {
+      reject(reader.error || new Error(`Could not read ${file.name}.`));
+    });
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadWeddingPhotos() {
+  const files = Array.from(weddingPhotoInput.files || []);
+  if (!files.length) {
+    weddingPhotoStatus.textContent = "Choose at least one photo to upload.";
+    weddingPhotoStatus.dataset.state = "error";
+    return;
+  }
+  if (APPS_SCRIPT_WEB_APP_URL === "YOUR_WEB_APP_URL_HERE") {
+    weddingPhotoStatus.textContent = "Photo uploads are not configured yet. Set the Apps Script web app URL in frontend/app.js.";
+    weddingPhotoStatus.dataset.state = "error";
+    return;
+  }
+
+  weddingPhotoUploadButton.disabled = true;
+  weddingPhotoInput.disabled = true;
+  weddingPhotoStatus.dataset.state = "";
+  try {
+    for (let index = 0; index < files.length; index += 1) {
+      const file = files[index];
+      weddingPhotoStatus.textContent = `Uploading ${index + 1} of ${files.length}...`;
+      const readerResult = await readFileAsDataUrl(file);
+      const base64Data = readerResult.split(",")[1];
+      if (!base64Data) throw new Error(`Could not encode ${file.name} as an image.`);
+
+      const response = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          filename: file.name,
+          mimeType: file.type,
+          base64: base64Data,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error(`Upload failed for ${file.name} (${response.status}).`);
+      }
+      const result = await response.json();
+      if (result.status !== "success") {
+        throw new Error(`Upload failed for ${file.name}.`);
+      }
+    }
+
+    weddingPhotoInput.value = "";
+    weddingPhotoSelection.textContent = "Choose wedding photos";
+    weddingPhotoStatus.textContent = "Photos uploaded successfully!";
+    weddingPhotoStatus.dataset.state = "ok";
+  } catch (error) {
+    weddingPhotoStatus.textContent = error.message || "Photo upload failed. Please try again.";
+    weddingPhotoStatus.dataset.state = "error";
+  } finally {
+    weddingPhotoInput.disabled = false;
+    weddingPhotoUploadButton.disabled = weddingPhotoInput.files.length === 0;
+  }
+}
 
 function showMessage(element, message, state = "error") {
   element.textContent = message;
@@ -537,5 +613,15 @@ document.querySelector("#delete-my-data").addEventListener("click", (event) => {
 document.querySelector("#delete-gallery-data").addEventListener("click", (event) => {
   deleteGuestData(event.currentTarget);
 });
+weddingPhotoInput.addEventListener("change", () => {
+  const count = weddingPhotoInput.files.length;
+  weddingPhotoSelection.textContent = count
+    ? `${count} photo${count === 1 ? "" : "s"} selected`
+    : "Choose wedding photos";
+  weddingPhotoUploadButton.disabled = count === 0;
+  weddingPhotoStatus.textContent = "";
+  weddingPhotoStatus.dataset.state = "";
+});
+weddingPhotoUploadButton.addEventListener("click", uploadWeddingPhotos);
 setStep("selfie");
 loadConfig();

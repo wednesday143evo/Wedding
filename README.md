@@ -18,6 +18,16 @@ The Google API key stays in the backend `.env` file and is used only by the
 local indexing script. Restrict the key to the Google Drive API. Do not put the
 key in frontend files or share it in chat.
 
+## Guest photo uploads
+
+The frontend's "Upload Photos to Wedding Gallery" section sends selected
+images sequentially to a Google Apps Script web app. Replace
+`YOUR_WEB_APP_URL_HERE` in `frontend/app.js` with the deployed web app URL.
+The Apps Script endpoint should accept JSON containing `filename`, `mimeType`,
+and `base64`, then return JSON with `{ "status": "success" }` when an upload
+succeeds. The endpoint controls where uploaded photos are stored and who can
+view them.
+
 ## Setup (Windows)
 
 Run commands from the project root. Copy `.env.example` to `.env`, then set:
