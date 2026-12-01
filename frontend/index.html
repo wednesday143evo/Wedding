@@ -9,8 +9,78 @@
   <title>Wedding Photo Finder — A celebration, remembered</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet">
   <script src="/app.js" defer></script>
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: #FAF6EE;
+      background-image:
+        radial-gradient(rgba(197, 155, 39, 0.14) 1px, transparent 0),
+        radial-gradient(rgba(123, 24, 24, 0.06) 1px, transparent 0),
+        linear-gradient(to bottom, rgba(250, 246, 238, 0.94), rgba(244, 236, 225, 0.97));
+      background-size: 36px 36px, 24px 24px, 100% 100%;
+      background-position: 0 0, 12px 12px, 0 0;
+      color: #2C221E;
+      font-family: "Cormorant Garamond", serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      color: #FAF6EE;
+      background: #7B1818;
+    }
+
+    /* Falling petals */
+    .petal {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.78;
+      animation: fallPetal linear infinite;
+    }
+
+    @keyframes fallPetal {
+      0% {
+        transform: translateY(-40px) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 0.85;
+      }
+
+      85% {
+        opacity: 0.75;
+      }
+
+      100% {
+        transform: translateY(105vh) rotate(540deg) translateX(45px);
+        opacity: 0;
+      }
+    }
+
+    /* Add class="reveal" to elements you want to animate into view */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .wax-seal {
       background: radial-gradient(circle at 30% 30%, #A32222, #7B1818 60%, #4E0B0B 100%);
       box-shadow:
@@ -22,6 +92,7 @@
 </head>
 
 <body>
+  <div id="petals-container" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Wedding Photo Finder home">
@@ -313,7 +384,51 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap"
     rel="stylesheet">
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("petals-container");
 
+      if (container) {
+        const colors = ["#E89B25", "#F2B84B", "#D97706", "#C84B59"];
+
+        for (let i = 0; i < 14; i++) {
+          const petal = document.createElement("div");
+          const size = Math.random() * 10 + 10;
+
+          petal.className = "petal";
+          petal.style.left = `${Math.random() * 100}vw`;
+          petal.style.animationDuration = `${Math.random() * 9 + 11}s`;
+          petal.style.animationDelay = `${Math.random() * 12}s`;
+
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          petal.innerHTML = `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}">
+            <path d="M12 2C15 7 19 11 12 22C5 11 9 7 12 2Z" opacity="0.85"/>
+          </svg>
+        `;
+
+          container.appendChild(petal);
+        }
+      }
+
+      const elements = document.querySelectorAll(".reveal");
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        elements.forEach((element) => observer.observe(element));
+      } else {
+        elements.forEach((element) => element.classList.add("active"));
+      }
+    });
+  </script>
   <script>
     tailwind.config = {
       theme: {
@@ -343,6 +458,7 @@
         }
       }
     };
+
   </script>
 
 </body>
