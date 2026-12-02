@@ -159,7 +159,7 @@
     </section>
   </main>
 
-  <section class="process section-shell" id="how-it-works" aria-labelledby="process-title">
+  <!--<section class="process section-shell" id="how-it-works" aria-labelledby="process-title">
     <div class="section-kicker"><span>02</span> &nbsp; YOUR PHOTO JOURNEY</div>
     <div class="process-heading">
       <p class="eyebrow">THOUGHTFULLY SIMPLE</p>
@@ -182,7 +182,7 @@
         <p>Browse your matching list and open or download photos from public Google Drive.</p>
       </article>
     </div>
-  </section>
+  </section>-->
 
   <section class="finder-section" id="find-photos" aria-labelledby="finder-title">
     <div class="finder-decoration" aria-hidden="true">✳</div>
@@ -316,8 +316,7 @@
         aria-label="Wedding photo upload progress"></progress>
       <p class="wedding-upload-progress-label" id="wedding-photo-progress-label"></p>
       <p class="wedding-upload-status" id="wedding-photo-status" role="status" aria-live="polite"></p>
-      <dialog class="upload-success-dialog" id="upload-success-dialog"
-        aria-labelledby="upload-success-title">
+      <dialog class="upload-success-dialog" id="upload-success-dialog" aria-labelledby="upload-success-title">
         <div class="upload-success-icon" aria-hidden="true">✓</div>
         <p class="form-eyebrow">UPLOAD COMPLETE</p>
         <h3 id="upload-success-title">Photos uploaded successfully!</h3>
@@ -472,7 +471,33 @@
     };
 
   </script>
+  <!--passing music from first app   -->
+  <div id="yt-music-player" aria-hidden="true"></div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const musicId = params.get("music") || "rBiblCpTw7s";
+    const autoplay = params.get("autoplay") === "1";
+    const start = Number(params.get("start") || 0);
 
+    window.onYouTubeIframeAPIReady = () => {
+      new YT.Player("yt-music-player", {
+        height: "1",
+        width: "1",
+        videoId: musicId,
+        playerVars: {
+          autoplay: autoplay ? 1 : 0,
+          start,
+          controls: 0,
+          loop: 1,
+          playlist: musicId
+        }
+      });
+    };
+
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(script);
+  </script>
 </body>
 
 </html>
