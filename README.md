@@ -21,7 +21,8 @@ key in frontend files or share it in chat.
 ## Guest photo uploads
 
 The frontend's "Upload Photos to Wedding Gallery" section sends selected
-images sequentially to a Google Apps Script web app. Replace
+images sequentially (one request at a time, up to 30 images per batch) to a
+Google Apps Script web app and shows progress as each image finishes. Replace
 `YOUR_WEB_APP_URL_HERE` in `frontend/app.js` with the deployed web app URL.
 The Apps Script endpoint should accept JSON containing `filename`, `mimeType`,
 and `base64`, then return JSON with `{ "status": "success" }` when an upload

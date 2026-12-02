@@ -157,18 +157,31 @@
           <p class="eyebrow">ADD TO THE MEMORIES</p>
           <h2 id="wedding-upload-title">Upload Photos to<br><em>Wedding Gallery</em></h2>
           <p class="wedding-upload-copy">
-            Share your favourite moments from the celebration. You can choose one photo or several.
+            Share up to 30 moments at a time. Photos upload one at a time, with live progress as each finishes.
           </p>
           <input class="file-input" id="wedding-photo-files" name="photos" type="file" accept="image/*" multiple>
           <label class="upload-zone wedding-upload-zone" for="wedding-photo-files">
             <span class="upload-icon" aria-hidden="true">↑</span>
             <span class="upload-title" id="wedding-photo-selection">Choose wedding photos</span>
-            <span class="upload-subtitle">Select one or more image files</span>
+            <span class="upload-subtitle">Select up to 30 image files</span>
           </label>
           <button class="button button-dark button-wide" id="wedding-photo-upload" type="button" disabled>
             Upload Photos <span aria-hidden="true">→</span>
           </button>
+          <progress class="wedding-upload-progress is-hidden" id="wedding-photo-progress" max="30" value="0"
+            aria-label="Wedding photo upload progress"></progress>
+          <p class="wedding-upload-progress-label" id="wedding-photo-progress-label"></p>
           <p class="wedding-upload-status" id="wedding-photo-status" role="status" aria-live="polite"></p>
+          <dialog class="upload-success-dialog" id="upload-success-dialog"
+            aria-labelledby="upload-success-title">
+            <div class="upload-success-icon" aria-hidden="true">✓</div>
+            <p class="form-eyebrow">UPLOAD COMPLETE</p>
+            <h3 id="upload-success-title">Photos uploaded successfully!</h3>
+            <p id="upload-success-copy">Your photos have been added to the wedding gallery.</p>
+            <button class="button button-dark button-wide" id="upload-success-ok" type="button">
+              OK
+            </button>
+          </dialog>
         </div>
       </section>
 
