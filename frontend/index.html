@@ -93,7 +93,7 @@
 
 <body>
   <div id="petals-container" aria-hidden="true"></div>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <!--<a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Wedding Photo Finder home">
       <span class="brand-seal" aria-hidden="true">W</span>
@@ -108,10 +108,10 @@
       <a href="#how-it-works">How it works</a>
       <a class="nav-cta" href="#find-photos">Find my photos <span aria-hidden="true">↗</span></a>
     </nav>
-  </header>
+  </header>-->
 
   <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
+    <!--<section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-wash" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> A CELEBRATION, REMEMBERED</p>
@@ -149,186 +149,7 @@
         <span class="scroll-line" aria-hidden="true"></span>
         <span>01 — 03</span>
       </div>
-    </section>
-
-      <section class="wedding-upload section-shell" id="upload-photos" aria-labelledby="wedding-upload-title">
-        <div class="section-kicker"><span>04</span> &nbsp; SHARE THE CELEBRATION</div>
-        <div class="wedding-upload-card">
-          <p class="eyebrow">ADD TO THE MEMORIES</p>
-          <h2 id="wedding-upload-title">Upload Photos to<br><em>Wedding Gallery</em></h2>
-          <p class="wedding-upload-copy">
-            Share up to 30 moments at a time. Photos upload one at a time, with live progress as each finishes.
-          </p>
-          <input class="file-input" id="wedding-photo-files" name="photos" type="file" accept="image/*" multiple>
-          <label class="upload-zone wedding-upload-zone" for="wedding-photo-files">
-            <span class="upload-icon" aria-hidden="true">↑</span>
-            <span class="upload-title" id="wedding-photo-selection">Choose wedding photos</span>
-            <span class="upload-subtitle">Select up to 30 image files</span>
-          </label>
-          <button class="button button-dark button-wide" id="wedding-photo-upload" type="button" disabled>
-            Upload Photos <span aria-hidden="true">→</span>
-          </button>
-          <progress class="wedding-upload-progress is-hidden" id="wedding-photo-progress" max="30" value="0"
-            aria-label="Wedding photo upload progress"></progress>
-          <p class="wedding-upload-progress-label" id="wedding-photo-progress-label"></p>
-          <p class="wedding-upload-status" id="wedding-photo-status" role="status" aria-live="polite"></p>
-          <dialog class="upload-success-dialog" id="upload-success-dialog"
-            aria-labelledby="upload-success-title">
-            <div class="upload-success-icon" aria-hidden="true">✓</div>
-            <p class="form-eyebrow">UPLOAD COMPLETE</p>
-            <h3 id="upload-success-title">Photos uploaded successfully!</h3>
-            <p id="upload-success-copy">Your photos have been added to the wedding gallery.</p>
-            <button class="button button-dark button-wide" id="upload-success-ok" type="button">
-              OK
-            </button>
-          </dialog>
-        </div>
-      </section>
-
-      <section class="closing section-shell">
-        <span class="closing-star" aria-hidden="true">✳</span>
-        <p class="eyebrow">UNTIL WE MEET ON THE DANCE FLOOR AGAIN</p>
-        <p class="closing-line">Some days deserve to be <em>kept close.</em></p>
-        <a href="#home" class="back-top">BACK TO THE BEGINNING ↑</a>
-      </section>
-    </main>
-
-    <section class="process section-shell" id="how-it-works" aria-labelledby="process-title">
-      <div class="section-kicker"><span>02</span> &nbsp; YOUR PHOTO JOURNEY</div>
-      <div class="process-heading">
-        <p class="eyebrow">THOUGHTFULLY SIMPLE</p>
-        <h2 id="process-title">Your moments,<br><em>in three little steps.</em></h2>
-      </div>
-      <div class="steps">
-        <article class="step">
-          <span class="step-icon" aria-hidden="true">01</span>
-          <h3>Choose a selfie</h3>
-          <p>Start by picking one clear photo of yourself.</p>
-        </article>
-        <article class="step">
-          <span class="step-icon" aria-hidden="true">02</span>
-          <h3>Let AI find you</h3>
-          <p>With your permission, we’ll look for your face in the celebration.</p>
-        </article>
-        <article class="step">
-          <span class="step-icon" aria-hidden="true">03</span>
-          <h3>Keep your memories</h3>
-          <p>Browse your matching list and open or download photos from public Google Drive.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="finder-section" id="find-photos" aria-labelledby="finder-title">
-      <div class="finder-decoration" aria-hidden="true">✳</div>
-      <div class="finder-content">
-        <div class="section-kicker section-kicker-light"><span>03</span> &nbsp; YOUR PERSONAL ALBUM</div>
-        <p class="eyebrow">THE GOOD PART STARTS HERE</p>
-        <h2 id="finder-title">Find your<br><em>moments.</em></h2>
-        <p class="finder-lede">
-          Share a selfie with your consent, and your favourite memories are
-          yours to revisit.
-        </p>
-        <div class="privacy-seal"><span aria-hidden="true">♡</span> YOUR SELFIE IS USED ONLY TO FIND YOUR PHOTOS</div>
-
-        <div class="flow-card" id="guest-flow" aria-live="polite">
-          <div class="flow-stepper" aria-label="Photo finding steps">
-            <span class="flow-dot is-current" data-step-indicator="selfie"><i>1</i> Selfie</span>
-            <span class="stepper-rule"></span>
-            <span class="flow-dot" data-step-indicator="processing"><i>2</i> Match</span>
-            <span class="stepper-rule"></span>
-            <span class="flow-dot" data-step-indicator="gallery"><i>3</i> Gallery</span>
-          </div>
-
-          <form class="flow-panel" id="selfie-form">
-            <p class="form-eyebrow">A FACE TO FIND</p>
-            <h3>Take or choose a selfie</h3>
-            <p class="form-copy">Use your camera or upload a clear photo. Keep only yourself in frame; group selfies
-              cannot be matched.</p>
-            <button class="button button-outline camera-open-button" id="open-selfie-camera" type="button">Take a selfie
-              with camera</button>
-            <section class="camera-panel is-hidden" id="selfie-camera-panel" aria-label="Camera selfie capture">
-              <video id="selfie-camera" playsinline autoplay muted aria-label="Live selfie camera preview"></video>
-              <div class="camera-controls">
-                <button class="button button-dark" id="capture-selfie" type="button">Capture selfie</button>
-                <button class="button button-outline" id="cancel-selfie-camera" type="button">Cancel</button>
-              </div>
-            </section>
-            <input class="file-input" id="selfie-file" name="selfie" type="file"
-              accept="image/jpeg,image/png,image/webp">
-            <label class="upload-zone" for="selfie-file" id="upload-zone">
-              <span class="upload-preview is-hidden" id="upload-preview-wrap">
-                <img id="selfie-preview" alt="Preview of the selected selfie">
-              </span>
-              <span class="upload-icon" id="upload-icon" aria-hidden="true">↑</span>
-              <span class="upload-title" id="upload-title">Choose a selfie photo</span>
-              <span class="upload-subtitle" id="upload-subtitle">JPG, PNG or WebP · up to 10 MB</span>
-            </label>
-            <p class="form-message" id="file-message" role="status" aria-live="polite"></p>
-            <label class="consent-row" for="face-consent">
-              <input id="face-consent" type="checkbox" required>
-              <span>
-                I consent to processing my selfie to create a temporary face embedding and compare it with indexed
-                wedding photos.
-                The selfie and search embedding are deleted after matching; search results expire after
-                <strong id="search-retention">30 minutes</strong>. Face embeddings from wedding photos are retained for
-                up to
-                <strong id="embedding-retention">90 days</strong>, then deleted automatically. Wedding photos are hosted
-                publicly on Google Drive, so anyone with a direct photo link can view or download them. Your matching
-                list is tied to this browser session and is not used for other purposes. Keep this browser tab open to
-                retain access.
-              </span>
-            </label>
-            <button class="button button-dark button-wide" id="find-matches" type="submit" disabled>
-              Find my photos <span aria-hidden="true">→</span>
-            </button>
-            <p class="form-privacy"><span aria-hidden="true">♡</span> Your selfie is temporarily held only while your
-              search runs, then deleted.</p>
-            <button class="text-button delete-data-button" id="delete-my-data" type="button">Delete my saved search and
-              consent records</button>
-          </form>
-
-          <section class="flow-panel processing-panel is-hidden" id="processing-panel" aria-live="polite">
-            <div class="processing-flower" aria-hidden="true"><span>✳</span></div>
-            <p class="form-eyebrow">A MOMENT, PLEASE</p>
-            <h3>Looking for your moments</h3>
-            <p class="form-copy" id="processing-copy">Your photo is being securely sent for matching.</p>
-            <div class="progress-track"><span></span></div>
-            <p class="processing-footnote">Please keep this page open while we check.</p>
-          </section>
-
-          <section class="flow-panel gallery-panel is-hidden" id="gallery-panel" aria-labelledby="gallery-title">
-            <p class="form-eyebrow">MADE JUST FOR YOU</p>
-            <h3 id="gallery-title">Your wedding gallery</h3>
-            <p class="form-copy">Photos open directly from public Google Drive. Anyone with a photo link can view or
-              download it.</p>
-            <div class="gallery-toolbar">
-              <p class="gallery-summary" id="gallery-summary"></p>
-              <button class="button button-outline gallery-zip-button" id="gallery-download-all" type="button"
-                aria-label="Download all matching wedding photos as a ZIP file">
-                Download all matches (ZIP) ↓
-              </button>
-            </div>
-            <p class="gallery-loading" id="gallery-loading" role="status" aria-live="polite"></p>
-            <div class="gallery-grid" id="gallery-grid"></div>
-            <button class="button button-outline button-wide is-hidden" id="gallery-load-more" type="button">Load more
-              matching photos</button>
-            <button class="text-button" id="find-again" type="button">Find with another selfie</button>
-            <button class="text-button delete-data-button" id="delete-gallery-data" type="button">Delete my saved search
-              and consent records</button>
-          </section>
-          <dialog class="photo-preview-dialog" id="photo-preview-dialog" aria-labelledby="photo-preview-title">
-            <div class="photo-preview-toolbar">
-              <h4 id="photo-preview-title">Wedding photo preview</h4>
-              <button class="text-button" id="photo-preview-close" type="button">Close <span
-                  aria-hidden="true">×</span></button>
-            </div>
-            <p id="photo-preview-status" role="status" aria-live="polite">Loading public wedding photo…</p>
-            <img id="photo-preview-image" alt="Full-size public wedding photograph" class="is-hidden">
-          </dialog>
-        </div>
-        <p class="service-note" id="service-note" role="status" aria-live="polite"></p>
-      </div>
-    </section>
+    </section> -->
 
     <section class="closing section-shell">
       <span class="closing-star" aria-hidden="true">✳</span>
@@ -336,6 +157,184 @@
       <p class="closing-line">Some days deserve to be <em>kept close.</em></p>
       <a href="#home" class="back-top">BACK TO THE BEGINNING ↑</a>
     </section>
+  </main>
+
+  <section class="process section-shell" id="how-it-works" aria-labelledby="process-title">
+    <div class="section-kicker"><span>02</span> &nbsp; YOUR PHOTO JOURNEY</div>
+    <div class="process-heading">
+      <p class="eyebrow">THOUGHTFULLY SIMPLE</p>
+      <h2 id="process-title">Your moments,<br><em>in three little steps.</em></h2>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="step-icon" aria-hidden="true">01</span>
+        <h3>Choose a selfie</h3>
+        <p>Start by picking one clear photo of yourself.</p>
+      </article>
+      <article class="step">
+        <span class="step-icon" aria-hidden="true">02</span>
+        <h3>Let AI find you</h3>
+        <p>With your permission, we’ll look for your face in the celebration.</p>
+      </article>
+      <article class="step">
+        <span class="step-icon" aria-hidden="true">03</span>
+        <h3>Keep your memories</h3>
+        <p>Browse your matching list and open or download photos from public Google Drive.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="finder-section" id="find-photos" aria-labelledby="finder-title">
+    <div class="finder-decoration" aria-hidden="true">✳</div>
+    <div class="finder-content">
+      <div class="section-kicker section-kicker-light"><span>03</span> &nbsp; YOUR PERSONAL ALBUM</div>
+      <p class="eyebrow">THE GOOD PART STARTS HERE</p>
+      <h2 id="finder-title">Find your<br><em>moments.</em></h2>
+      <p class="finder-lede">
+        Share a selfie with your consent, and your favourite memories are
+        yours to revisit.
+      </p>
+      <div class="privacy-seal"><span aria-hidden="true">♡</span> YOUR SELFIE IS USED ONLY TO FIND YOUR PHOTOS</div>
+
+      <div class="flow-card" id="guest-flow" aria-live="polite">
+        <div class="flow-stepper" aria-label="Photo finding steps">
+          <span class="flow-dot is-current" data-step-indicator="selfie"><i>1</i> Selfie</span>
+          <span class="stepper-rule"></span>
+          <span class="flow-dot" data-step-indicator="processing"><i>2</i> Match</span>
+          <span class="stepper-rule"></span>
+          <span class="flow-dot" data-step-indicator="gallery"><i>3</i> Gallery</span>
+        </div>
+
+        <form class="flow-panel" id="selfie-form">
+          <p class="form-eyebrow">A FACE TO FIND</p>
+          <h3>Take or choose a selfie</h3>
+          <p class="form-copy">Use your camera or upload a clear photo. Keep only yourself in frame; group selfies
+            cannot be matched.</p>
+          <button class="button button-outline camera-open-button" id="open-selfie-camera" type="button">Take a selfie
+            with camera</button>
+          <section class="camera-panel is-hidden" id="selfie-camera-panel" aria-label="Camera selfie capture">
+            <video id="selfie-camera" playsinline autoplay muted aria-label="Live selfie camera preview"></video>
+            <div class="camera-controls">
+              <button class="button button-dark" id="capture-selfie" type="button">Capture selfie</button>
+              <button class="button button-outline" id="cancel-selfie-camera" type="button">Cancel</button>
+            </div>
+          </section>
+          <input class="file-input" id="selfie-file" name="selfie" type="file" accept="image/jpeg,image/png,image/webp">
+          <label class="upload-zone" for="selfie-file" id="upload-zone">
+            <span class="upload-preview is-hidden" id="upload-preview-wrap">
+              <img id="selfie-preview" alt="Preview of the selected selfie">
+            </span>
+            <span class="upload-icon" id="upload-icon" aria-hidden="true">↑</span>
+            <span class="upload-title" id="upload-title">Choose a selfie photo</span>
+            <span class="upload-subtitle" id="upload-subtitle">JPG, PNG or WebP · up to 10 MB</span>
+          </label>
+          <p class="form-message" id="file-message" role="status" aria-live="polite"></p>
+          <label class="consent-row" for="face-consent">
+            <input id="face-consent" type="checkbox" required>
+            <span>
+              I consent to processing my selfie to create a temporary face embedding and compare it with indexed
+              wedding photos.
+              The selfie and search embedding are deleted after matching; search results expire after
+              <strong id="search-retention">30 minutes</strong>. Face embeddings from wedding photos are retained for
+              up to
+              <strong id="embedding-retention">90 days</strong>, then deleted automatically. Wedding photos are hosted
+              publicly on Google Drive, so anyone with a direct photo link can view or download them. Your matching
+              list is tied to this browser session and is not used for other purposes. Keep this browser tab open to
+              retain access.
+            </span>
+          </label>
+          <button class="button button-dark button-wide" id="find-matches" type="submit" disabled>
+            Find my photos <span aria-hidden="true">→</span>
+          </button>
+          <p class="form-privacy"><span aria-hidden="true">♡</span> Your selfie is temporarily held only while your
+            search runs, then deleted.</p>
+          <button class="text-button delete-data-button" id="delete-my-data" type="button">Delete my saved search and
+            consent records</button>
+        </form>
+
+        <section class="flow-panel processing-panel is-hidden" id="processing-panel" aria-live="polite">
+          <div class="processing-flower" aria-hidden="true"><span>✳</span></div>
+          <p class="form-eyebrow">A MOMENT, PLEASE</p>
+          <h3>Looking for your moments</h3>
+          <p class="form-copy" id="processing-copy">Your photo is being securely sent for matching.</p>
+          <div class="progress-track"><span></span></div>
+          <p class="processing-footnote">Please keep this page open while we check.</p>
+        </section>
+
+        <section class="flow-panel gallery-panel is-hidden" id="gallery-panel" aria-labelledby="gallery-title">
+          <p class="form-eyebrow">MADE JUST FOR YOU</p>
+          <h3 id="gallery-title">Your wedding gallery</h3>
+          <p class="form-copy">Photos open directly from public Google Drive. Anyone with a photo link can view or
+            download it.</p>
+          <div class="gallery-toolbar">
+            <p class="gallery-summary" id="gallery-summary"></p>
+            <button class="button button-outline gallery-zip-button" id="gallery-download-all" type="button"
+              aria-label="Download all matching wedding photos as a ZIP file">
+              Download all matches (ZIP) ↓
+            </button>
+          </div>
+          <p class="gallery-loading" id="gallery-loading" role="status" aria-live="polite"></p>
+          <div class="gallery-grid" id="gallery-grid"></div>
+          <button class="button button-outline button-wide is-hidden" id="gallery-load-more" type="button">Load more
+            matching photos</button>
+          <button class="text-button" id="find-again" type="button">Find with another selfie</button>
+          <button class="text-button delete-data-button" id="delete-gallery-data" type="button">Delete my saved search
+            and consent records</button>
+        </section>
+        <dialog class="photo-preview-dialog" id="photo-preview-dialog" aria-labelledby="photo-preview-title">
+          <div class="photo-preview-toolbar">
+            <h4 id="photo-preview-title">Wedding photo preview</h4>
+            <button class="text-button" id="photo-preview-close" type="button">Close <span
+                aria-hidden="true">×</span></button>
+          </div>
+          <p id="photo-preview-status" role="status" aria-live="polite">Loading public wedding photo…</p>
+          <img id="photo-preview-image" alt="Full-size public wedding photograph" class="is-hidden">
+        </dialog>
+      </div>
+      <p class="service-note" id="service-note" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wedding-upload section-shell" id="upload-photos" aria-labelledby="wedding-upload-title">
+    <div class="section-kicker"><span>04</span> &nbsp; SHARE THE CELEBRATION</div>
+    <div class="wedding-upload-card">
+      <p class="eyebrow">ADD TO THE MEMORIES</p>
+      <h2 id="wedding-upload-title">Upload Photos to<br><em>Wedding Gallery</em></h2>
+      <p class="wedding-upload-copy">
+        Share up to 30 moments at a time. Photos upload one at a time, with live progress as each finishes.
+      </p>
+      <input class="file-input" id="wedding-photo-files" name="photos" type="file" accept="image/*" multiple>
+      <label class="upload-zone wedding-upload-zone" for="wedding-photo-files">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <span class="upload-title" id="wedding-photo-selection">Choose wedding photos</span>
+        <span class="upload-subtitle">Select up to 30 image files</span>
+      </label>
+      <button class="button button-dark button-wide" id="wedding-photo-upload" type="button" disabled>
+        Upload Photos <span aria-hidden="true">→</span>
+      </button>
+      <progress class="wedding-upload-progress is-hidden" id="wedding-photo-progress" max="30" value="0"
+        aria-label="Wedding photo upload progress"></progress>
+      <p class="wedding-upload-progress-label" id="wedding-photo-progress-label"></p>
+      <p class="wedding-upload-status" id="wedding-photo-status" role="status" aria-live="polite"></p>
+      <dialog class="upload-success-dialog" id="upload-success-dialog"
+        aria-labelledby="upload-success-title">
+        <div class="upload-success-icon" aria-hidden="true">✓</div>
+        <p class="form-eyebrow">UPLOAD COMPLETE</p>
+        <h3 id="upload-success-title">Photos uploaded successfully!</h3>
+        <p id="upload-success-copy">Your photos have been added to the wedding gallery.</p>
+        <button class="button button-dark button-wide" id="upload-success-ok" type="button">
+          OK
+        </button>
+      </dialog>
+    </div>
+  </section>
+
+  <section class="closing section-shell">
+    <span class="closing-star" aria-hidden="true">✳</span>
+    <p class="eyebrow">UNTIL WE MEET ON THE DANCE FLOOR AGAIN</p>
+    <p class="closing-line">Some days deserve to be <em>kept close.</em></p>
+    <a href="#home" class="back-top">BACK TO THE BEGINNING ↑</a>
+  </section>
   </main>
   <!--
     <footer class="site-footer">
