@@ -471,33 +471,6 @@
     };
 
   </script>
-  <!--passing music from first app   -->
-  <div id="yt-music-player" aria-hidden="true"></div>
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const musicId = params.get("music") || "rBiblCpTw7s";
-    const autoplay = params.get("autoplay") === "1";
-    const start = Number(params.get("start") || 0);
-
-    window.onYouTubeIframeAPIReady = () => {
-      new YT.Player("yt-music-player", {
-        height: "1",
-        width: "1",
-        videoId: musicId,
-        playerVars: {
-          autoplay: autoplay ? 1 : 0,
-          start,
-          controls: 0,
-          loop: 1,
-          playlist: musicId
-        }
-      });
-    };
-
-    const script = document.createElement("script");
-    script.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(script);
-  </script>
 </body>
 
 </html>
