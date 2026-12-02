@@ -99,6 +99,8 @@ h1, h2, h3, p { margin-top: 0; }
 .button:hover:not(:disabled) { transform: translateY(-1px); }
 .button-dark { color: white; background: var(--burgundy); }
 .button-dark:hover:not(:disabled) { background: var(--wine); }
+.button-outline { border-color: var(--gold); color: var(--burgundy); background: var(--paper); }
+.button-outline:hover:not(:disabled) { background: #f9f2e9; }
 .button:disabled { cursor: not-allowed; opacity: .48; }
 .button:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
 .hero-caption { display: flex; align-items: center; gap: 12px; margin-top: 46px; color: var(--burgundy); font: 12px/1.5 var(--serif); }

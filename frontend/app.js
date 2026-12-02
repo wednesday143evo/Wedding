@@ -1,4 +1,3 @@
-const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby8de-EqkoWKOGJqxsr5kKfkKtIiGOTEUx4VbfOkxloE7Mdam_LZ2EoJzdf6oRm92s/exec";
 const apiBaseUrl = window.WEDDING_FINDER_API_URL || window.location.origin;
 const menuToggle = document.querySelector("#menu-toggle");
 const nav = document.querySelector("#primary-nav");
@@ -39,6 +38,7 @@ let galleryZipUrl = null;
 let cameraStream = null;
 const GALLERY_PAGE_SIZE = 24;
 const MAX_WEDDING_PHOTO_BATCH_SIZE = 30;
+const MAX_WEDDING_PHOTO_SIZE_BYTES = 10 * 1024 * 1024;
 
 function readFileAsDataUrl(file) {
   return new Promise((resolve, reject) => {
@@ -69,8 +69,17 @@ async function uploadWeddingPhotos() {
     weddingPhotoStatus.dataset.state = "error";
     return;
   }
-  if (APPS_SCRIPT_WEB_APP_URL === "YOUR_WEB_APP_URL_HERE") {
-    weddingPhotoStatus.textContent = "Photo uploads are not configured yet. Set the Apps Script web app URL in frontend/app.js.";
+  const invalidFile = files.find(
+    (file) => !file.type.startsWith("image/") || file.type === "image/svg+xml",
+  );
+  if (invalidFile) {
+    weddingPhotoStatus.textContent = `Choose a supported image file for ${invalidFile.name}.`;
+    weddingPhotoStatus.dataset.state = "error";
+    return;
+  }
+  const oversizedFile = files.find((file) => file.size > MAX_WEDDING_PHOTO_SIZE_BYTES);
+  if (oversizedFile) {
+    weddingPhotoStatus.textContent = `${oversizedFile.name} is over 10 MB. Choose a smaller photo.`;
     weddingPhotoStatus.dataset.state = "error";
     return;
   }
@@ -91,18 +100,19 @@ async function uploadWeddingPhotos() {
       const base64Data = readerResult.split(",")[1];
       if (!base64Data) throw new Error(`Could not encode ${file.name} as an image.`);
 
-      const response = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+      const response = await fetch(new URL("/api/gallery/upload", apiBaseUrl), {
         method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify({
           filename: file.name,
           mimeType: file.type,
           base64: base64Data,
         }),
       });
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(`Upload failed for ${file.name} (${response.status}).`);
+        throw new Error(result.detail || `Upload failed for ${file.name} (${response.status}).`);
       }
-      const result = await response.json();
       if (result.status !== "success") {
         throw new Error(`Upload failed for ${file.name}.`);
       }
@@ -582,20 +592,22 @@ async function deleteGuestData(button) {
   }
 }
 
-menuToggle.addEventListener("click", () => {
-  const expanded = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!expanded));
-  menuToggle.setAttribute("aria-label", expanded ? "Open navigation" : "Close navigation");
-  nav.classList.toggle("is-open", !expanded);
-});
-
-nav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation");
+if (menuToggle && nav) {
+  menuToggle.addEventListener("click", () => {
+    const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!expanded));
+    menuToggle.setAttribute("aria-label", expanded ? "Open navigation" : "Close navigation");
+    nav.classList.toggle("is-open", !expanded);
   });
-});
+
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+    });
+  });
+}
 
 selfieForm.addEventListener("submit", submitSelfie);
 selfieInput.addEventListener("change", handleSelfieSelection);
@@ -641,10 +653,30 @@ document.querySelector("#delete-gallery-data").addEventListener("click", (event)
 });
 weddingPhotoInput.addEventListener("change", () => {
   const count = weddingPhotoInput.files.length;
+  const invalidFile = Array.from(weddingPhotoInput.files).find(
+    (file) => !file.type.startsWith("image/") || file.type === "image/svg+xml",
+  );
+  const oversizedFile = Array.from(weddingPhotoInput.files).find(
+    (file) => file.size > MAX_WEDDING_PHOTO_SIZE_BYTES,
+  );
   weddingPhotoSelection.textContent = count
     ? `${count} photo${count === 1 ? "" : "s"} selected`
     : "Choose wedding photos";
-  weddingPhotoUploadButton.disabled = count === 0 || count > MAX_WEDDING_PHOTO_BATCH_SIZE;
+  weddingPhotoUploadButton.disabled =
+    count === 0 ||
+    count > MAX_WEDDING_PHOTO_BATCH_SIZE ||
+    Boolean(invalidFile) ||
+    Boolean(oversizedFile);
+  if (invalidFile) {
+    weddingPhotoStatus.textContent = `Choose a supported image file for ${invalidFile.name}.`;
+    weddingPhotoStatus.dataset.state = "error";
+  } else if (oversizedFile) {
+    weddingPhotoStatus.textContent = `${oversizedFile.name} is over 10 MB. Choose a smaller photo.`;
+    weddingPhotoStatus.dataset.state = "error";
+  } else {
+    weddingPhotoStatus.textContent = "";
+    weddingPhotoStatus.dataset.state = "";
+  }
   weddingPhotoProgress.value = 0;
   weddingPhotoProgress.classList.add("is-hidden");
   weddingPhotoProgressLabel.textContent = "";

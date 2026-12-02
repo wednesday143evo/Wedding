@@ -45,7 +45,7 @@ def test_guest_frontend_supports_camera_capture_and_single_face_selfies() -> Non
     assert 'id="capture-selfie"' in page.text
     assert 'id="selfie-camera"' in page.text
     assert 'id="selfie-file"' in page.text
-    assert "group selfies cannot be matched" in page.text
+    assert "group selfies cannot be matched" in " ".join(page.text.split())
 
 
 def test_guest_gallery_has_explicit_photo_download_controls() -> None:
@@ -61,12 +61,27 @@ def test_guest_gallery_has_explicit_photo_download_controls() -> None:
     assert "publicly on Google Drive" in page.text
 
 
+def test_gallery_upload_uses_same_origin_backend_proxy() -> None:
+    script = client.get("/app.js")
+
+    assert script.status_code == 200
+    assert 'new URL("/api/gallery/upload", apiBaseUrl)' in script.text
+    assert "script.google.com/macros/" not in script.text
+
+
 def test_favicon_is_served() -> None:
     response = client.get("/favicon.svg")
 
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("image/svg+xml")
     assert "<svg" in response.text
+
+
+def test_frontend_images_are_served() -> None:
+    response = client.get("/images/haldi.jpg")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("image/jpeg")
 
 
 def test_public_configuration_does_not_enable_unavailable_matching() -> None:

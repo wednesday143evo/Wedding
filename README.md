@@ -20,14 +20,14 @@ key in frontend files or share it in chat.
 
 ## Guest photo uploads
 
-The frontend's "Upload Photos to Wedding Gallery" section sends selected
-images sequentially (one request at a time, up to 30 images per batch) to a
-Google Apps Script web app and shows progress as each image finishes. Replace
-`YOUR_WEB_APP_URL_HERE` in `frontend/app.js` with the deployed web app URL.
-The Apps Script endpoint should accept JSON containing `filename`, `mimeType`,
-and `base64`, then return JSON with `{ "status": "success" }` when an upload
-succeeds. The endpoint controls where uploaded photos are stored and who can
-view them.
+The "Upload Photos to Wedding Gallery" section sends selected images
+sequentially through the backend (one request at a time, up to 30 images per
+batch and 10 MB per image). The backend forwards them to a Google Apps Script
+web app, avoiding browser CORS restrictions. The script should accept JSON
+containing `filename`, `mimeType`, and `base64`, then return JSON with
+`{ "status": "success" }` when an upload succeeds. The endpoint controls where
+uploaded photos are stored and who can view them. Set
+`WPF_APPS_SCRIPT_WEB_APP_URL` to override the default endpoint.
 
 ## Setup (Windows)
 
@@ -103,6 +103,21 @@ py -3.12 -m uvicorn backend.app.main:app --reload --env-file .env
 Open `http://127.0.0.1:8000`. Health and readiness are available at
 `/health` and `/config`. There is no Google login flow or Admin Panel; run the
 indexing script locally whenever photos need to be added or refreshed.
+
+### Deploy to Render
+
+The root `render.yaml` defines a Python web service that installs the CPU face
+recognition dependencies, binds Uvicorn to Render's `PORT`, and checks `/health`.
+Create or update the Render service from this Blueprint. Set `GOOGLE_API_KEY`
+and `GOOGLE_DRIVE_FOLDER_ID` in the Render environment; the API key must be
+restricted to the Google Drive API and the folder must be public as described
+above. `/config` reports which requirement is still missing if matching is
+disabled.
+
+The indexed face database must be available to the deployed service. A Render
+filesystem without a persistent disk can be reset between deployments, so
+re-index photos after deployment when `/config` reports that no photos are
+indexed. The free Render plan does not provide persistent disks.
 
 ## Face matching and privacy
 
