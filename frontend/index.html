@@ -15,6 +15,47 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
     rel="stylesheet">
   <script src="/app.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: "#FAF6EE",
+            parchment: "#F4ECE1",
+            gold: {
+              light: "#E8CE8C",
+              DEFAULT: "#C59B27",
+              dark: "#8C6239",
+              deep: "#6E4A26"
+            },
+            emerald: {
+              royal: "#1B4D3E",
+              deep: "#113329"
+            },
+            crimson: {
+              royal: "#7B1818"
+            }
+          },
+          fontFamily: {
+            cinzel: ['"Cinzel Decorative"', "serif"],
+            script: ['"Great Vibes"', "cursive"]
+          },
+          boxShadow: {
+            royal: "0 20px 50px -12px rgba(140, 98, 57, 0.25)",
+            card: "0 10px 30px -5px rgba(27, 77, 62, 0.1)"
+          }
+        }
+      }
+    };
+  </script>
   <style>
     html {
       scroll-behavior: smooth;
@@ -33,6 +74,30 @@
       font-family: "Cormorant Garamond", serif;
       overflow-x: hidden;
     }
+
+
+    .mughal-arch {
+      border-radius: 50% 50% 16px 16px / 32% 32% 16px 16px;
+      position: relative;
+    }
+
+    .filigree-card {
+      background: rgba(255, 253, 249, 0.92);
+      border: 1.5px solid #C59B27;
+      box-shadow:
+        inset 0 0 0 4px #FAF6EE,
+        inset 0 0 0 5.5px rgba(197, 155, 39, 0.55),
+        0 18px 40px -10px rgba(140, 98, 57, 0.18);
+    }
+
+    .wax-seal {
+      background: radial-gradient(circle at 30% 30%, #A32222, #7B1818 60%, #4E0B0B 100%);
+      box-shadow:
+        0 8px 20px rgba(86, 13, 13, 0.4),
+        inset 0 2px 6px rgba(255, 220, 220, 0.35),
+        inset 0 -4px 8px rgba(50, 5, 12, 0.65);
+    }
+
 
     ::selection {
       color: #FAF6EE;
@@ -93,6 +158,105 @@
 
 <body>
   <div id="petals-container" aria-hidden="true"></div>
+  <!-- Main Royal Invitation Frame -->
+  <section class="relative px-4 pt-2 pb-16 max-w-5xl mx-auto text-center">
+    <!-- Background mandala decoration -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.07] overflow-hidden">
+      <svg class="w-[520px] h-[520px] sm:w-[680px] sm:h-[680px] text-gold-dark" viewBox="0 0 200 200" fill="none"
+        stroke="currentColor" stroke-width="0.8" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" />
+        <circle cx="100" cy="100" r="78" stroke-dasharray="3 3" />
+        <circle cx="100" cy="100" r="60" />
+        <circle cx="100" cy="100" r="40" />
+        <g>
+          <path d="M100 8 C112 35,112 35,100 60 C88 35,88 35,100 8Z" />
+          <path d="M100 192 C112 165,112 165,100 140 C88 165,88 165,100 192Z" />
+          <path d="M8 100 C35 112,35 112,60 100 C35 88,35 88,8 100Z" />
+          <path d="M192 100 C165 112,165 112,140 100 C165 88,165 88,192 100Z" />
+          <path d="M35 35 C62 45,62 45,72 72 C45 62,45 62,35 35Z" />
+          <path d="M165 165 C138 155,138 155,128 128 C155 138,155 138,165 165Z" />
+          <path d="M165 35 C155 62,155 62,128 72 C138 45,138 45,165 35Z" />
+          <path d="M35 165 C45 138,45 138,72 128 C62 155,62 155,35 165Z" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="filigree-card rounded-3xl p-6 sm:p-12 md:p-14 relative z-10">
+      <div
+        class="inline-flex items-center gap-3 px-5 py-1.5 rounded-full bg-emerald-royal/10 border border-gold/50 mb-5">
+        <span class="w-2 h-2 rounded-full bg-crimson-royal"></span>
+        <span class="font-cinzel text-xs sm:text-sm tracking-[0.3em] uppercase text-emerald-royal font-bold">
+          Wedding Invitation
+        </span>
+        <span class="w-2 h-2 rounded-full bg-crimson-royal"></span>
+      </div>
+
+      <h1
+        class="font-cinzel text-4xl sm:text-6xl md:text-7xl font-bold text-crimson-royal tracking-wide leading-tight drop-shadow-sm">
+        Ritvik
+        <span
+          class="block sm:inline font-script text-5xl sm:text-6xl md:text-7xl text-gold-dark mx-2 font-normal">&amp;</span>
+        Pooja
+      </h1>
+
+      <p class="mt-3 text-lg sm:text-xl italic text-gold-deep font-medium max-w-xl mx-auto">
+        With hearts full of gratitude, we sincerely thank you for being part of our special day and blessing our
+        beautiful journey together. Your presence made our celebration even more memorable.
+      </p>
+
+      <div class="relative max-w-sm mx-auto my-8">
+        <div class="p-2.5 bg-gradient-to-b from-gold via-gold-light to-gold-dark mughal-arch shadow-royal">
+          <div class="bg-parchment mughal-arch overflow-hidden relative aspect-[3/4]">
+            <img src="./images/haldi.jpg" alt="Ritvik and Pooja welcoming guests with traditional Namaste"
+              class="w-full h-full object-cover object-top"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/F4ECE1/8C6239?text=Ritvik+%26+Pooja';">
+            <div
+              class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-emerald-deep/70 via-transparent to-transparent flex items-end justify-center pb-3">
+              <span class="text-ivory/95 text-xs tracking-[0.25em] uppercase font-cinzel">Atithi Devo Bhava</span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="wax-seal w-20 h-20 sm:w-24 sm:h-24 rounded-full mx-auto -mt-10 relative z-20 flex flex-col items-center justify-center border-2 border-gold-light text-ivory transform hover:scale-105 transition-transform duration-300">
+          <div
+            class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-gold-light/70 flex flex-col items-center justify-center">
+            <span class="font-cinzel text-lg sm:text-xl font-bold tracking-widest text-gold-light">R &amp; P</span>
+            <span class="text-[9px] uppercase tracking-[0.2em] text-ivory/80 mt-0.5">Dec 2026</span>
+          </div>
+        </div>
+      </div>
+      <!--
+      <div class="mt-6 pt-6 border-t border-gold/40 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+        <div class="bg-parchment/80 border border-gold/50 rounded-2xl p-4 flex flex-col items-center justify-center">
+          <span class="text-xs font-cinzel uppercase tracking-[0.25em] text-emerald-royal font-bold">Shubh Vivah
+            (Wedding)</span>
+          <p class="text-xl sm:text-2xl font-bold text-crimson-royal mt-1">12 December 2026 • 8:00 PM IST</p>
+          <p class="text-sm sm:text-base text-gold-deep font-medium mt-0.5">Grand Luxury Banquets &amp; Resort,
+            Faridabad</p>
+        </div>
+
+        <div class="bg-parchment/80 border border-gold/50 rounded-2xl p-4 flex flex-col items-center justify-center">
+          <span class="text-xs font-cinzel uppercase tracking-[0.25em] text-emerald-royal font-bold">Pritibhoj (Grand
+            Reception)</span>
+          <p class="text-xl sm:text-2xl font-bold text-crimson-royal mt-1">14 December 2026 • 7:30 PM IST</p>
+          <p class="text-sm sm:text-base text-gold-deep font-medium mt-0.5">Abhinandan Wedding Hall, Ranjhawala,
+            Dehradun</p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <button onclick="downloadAllEventsICS()"
+          class="inline-flex items-center gap-2.5 bg-emerald-royal hover:bg-emerald-deep text-ivory font-semibold px-6 py-3 rounded-full border border-gold shadow-card transition-all duration-300 text-sm sm:text-base tracking-wide cursor-pointer">
+          <span>Save All Dates (.ics)</span>
+        </button>
+        <a href="#events-section"
+          class="inline-flex items-center gap-2 bg-ivory hover:bg-parchment text-crimson-royal font-semibold px-6 py-3 rounded-full border border-crimson-royal/60 transition-all duration-300 text-sm sm:text-base tracking-wide">
+          <span>Explore Celebrations</span><span>↓</span>
+        </a>
+      </div>-->
+    </div>
+  </section>
   <!--<a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Wedding Photo Finder home">
@@ -111,6 +275,7 @@
   </header>-->
 
   <main id="main">
+
     <!--<section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-wash" aria-hidden="true"></div>
       <div class="hero-copy">
@@ -149,14 +314,14 @@
         <span class="scroll-line" aria-hidden="true"></span>
         <span>01 — 03</span>
       </div>
-    </section> -->
+    </section> 
 
     <section class="closing section-shell">
       <span class="closing-star" aria-hidden="true">✳</span>
       <p class="eyebrow">UNTIL WE MEET ON THE DANCE FLOOR AGAIN</p>
       <p class="closing-line">Some days deserve to be <em>kept close.</em></p>
       <a href="#home" class="back-top">BACK TO THE BEGINNING ↑</a>
-    </section>
+    </section>-->
   </main>
 
   <!--<section class="process section-shell" id="how-it-works" aria-labelledby="process-title">
@@ -187,7 +352,7 @@
   <section class="finder-section" id="find-photos" aria-labelledby="finder-title">
     <div class="finder-decoration" aria-hidden="true">✳</div>
     <div class="finder-content">
-      <div class="section-kicker section-kicker-light"><span>03</span> &nbsp; YOUR PERSONAL ALBUM</div>
+      <div class="section-kicker section-kicker-light"><span>02</span> &nbsp; YOUR PERSONAL ALBUM</div>
       <p class="eyebrow">THE GOOD PART STARTS HERE</p>
       <h2 id="finder-title">Find your<br><em>moments.</em></h2>
       <p class="finder-lede">
@@ -296,7 +461,7 @@
   </section>
 
   <section class="wedding-upload section-shell" id="upload-photos" aria-labelledby="wedding-upload-title">
-    <div class="section-kicker"><span>04</span> &nbsp; SHARE THE CELEBRATION</div>
+    <div class="section-kicker"><span>03</span> &nbsp; SHARE THE CELEBRATION</div>
     <div class="wedding-upload-card">
       <p class="eyebrow">ADD TO THE MEMORIES</p>
       <h2 id="wedding-upload-title">Upload Photos to<br><em>Wedding Gallery</em></h2>
@@ -470,6 +635,75 @@
       }
     };
 
+  </script>
+  <!-- ========== royal card========= -->
+  <script>
+    const weddingEvents = [
+      {
+        title: "Pooja & Ritvik — Mehndi Ceremony",
+        start: "20261211T200000",
+        end: "20261211T233000",
+        location: "Faridabad",
+        description: "Auspicious Mehndi Ceremony celebrating Pooja & Ritvik."
+      },
+      {
+        title: "Pooja & Ritvik — Haldi Ceremony",
+        start: "20261212T110000",
+        end: "20261212T140000",
+        location: "Faridabad",
+        description: "Sacred Haldi Ceremony for Pooja & Ritvik."
+      },
+      {
+        title: "Ritvik & Pooja — Shubh Vivah (Wedding)",
+        start: "20261212T200000",
+        end: "20261213T010000",
+        location: "Grand Luxury Banquets & Resort, Faridabad",
+        description: "Royal Wedding Ceremony (Shubh Vivah) of Ritvik & Pooja."
+      },
+      {
+        title: "Ritvik & Pooja — Grand Reception (Pritibhoj)",
+        start: "20261214T193000",
+        end: "20261214T233000",
+        location: "Abhinandan Wedding Hall, Ranjhawala, Dehradun",
+        description: "Grand Wedding Reception (Pritibhoj) for Ritvik & Pooja."
+      }
+    ];
+
+    function downloadAllEventsICS() {
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Ritvik and Pooja Royal Wedding//IN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH"
+      ];
+
+      weddingEvents.forEach((event, index) => {
+        lines.push(
+          "BEGIN:VEVENT",
+          `UID:ritvik-pooja-2026-${index}-${Date.now()}@weddinginvite.in`,
+          "DTSTAMP:20261117T000000Z",
+          `DTSTART;TZID=Asia/Kolkata:${event.start}`,
+          `DTEND;TZID=Asia/Kolkata:${event.end}`,
+          `SUMMARY:${event.title}`,
+          `LOCATION:${event.location}`,
+          `DESCRIPTION:${event.description}`,
+          "END:VEVENT"
+        );
+      });
+
+      lines.push("END:VCALENDAR");
+
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Pooja-and-Ritvik-Wedding-Itinerary.ics";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
   </script>
 </body>
 
