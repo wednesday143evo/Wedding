@@ -15,6 +15,8 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
+from backend.app.image_formats import ImageValidationError, validate_image_bytes
+
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/gallery", tags=["gallery-upload"])
 
@@ -42,8 +44,6 @@ def _validate_upload(payload: GalleryUploadRequest) -> dict[str, str]:
         or any(ord(character) < 32 or ord(character) == 127 for character in filename)
     ):
         raise HTTPException(status_code=422, detail="Choose a valid photo filename.")
-    if not mime_type.startswith("image/") or mime_type == "image/svg+xml":
-        raise HTTPException(status_code=422, detail="Choose a supported image file.")
     if len(encoded) > ((MAX_GALLERY_IMAGE_BYTES + 2) // 3) * 4:
         raise HTTPException(status_code=413, detail="Photos must be 10 MB or smaller.")
     try:
@@ -54,6 +54,10 @@ def _validate_upload(payload: GalleryUploadRequest) -> dict[str, str]:
         raise HTTPException(status_code=422, detail="Choose a photo to upload.")
     if len(image_bytes) > MAX_GALLERY_IMAGE_BYTES:
         raise HTTPException(status_code=413, detail="Photos must be 10 MB or smaller.")
+    try:
+        mime_type = validate_image_bytes(image_bytes, filename, mime_type)
+    except ImageValidationError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
     return {
         "filename": filename,
         "mimeType": mime_type,

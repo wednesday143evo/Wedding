@@ -1,3 +1,4 @@
+import io
 import hashlib
 import sqlite3
 from types import SimpleNamespace
@@ -5,6 +6,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 from googleapiclient.errors import HttpError
+from PIL import Image
 
 from backend.app import vision
 from backend.app.validation import PairScore, evaluate_pairs
@@ -123,9 +125,12 @@ def test_query_embedding_is_l2_normalized(monkeypatch, tmp_path) -> None:
 
 def test_unchanged_photo_skips_and_force_reindex_bypasses_skip(monkeypatch, tmp_path) -> None:
     _isolated_database(monkeypatch, tmp_path)
+    image = io.BytesIO()
+    Image.new("RGB", (4, 4), color=(120, 80, 40)).save(image, format="JPEG")
+    image_bytes = image.getvalue()
     photo = _photo()
-    photo["size"] = "11"
-    photo["md5Checksum"] = hashlib.md5(b"image-bytes", usedforsecurity=False).hexdigest()
+    photo["size"] = str(len(image_bytes))
+    photo["md5Checksum"] = hashlib.md5(image_bytes, usedforsecurity=False).hexdigest()
     vision._store_result(photo, "sha256-photo", "no_faces", [])
     fake_faces = [vision.DetectedFace((1, 2, 31, 42), 0.95, _vector(1, 0), "usable")]
 
@@ -146,7 +151,7 @@ def test_unchanged_photo_skips_and_force_reindex_bypasses_skip(monkeypatch, tmp_
             self.output = output
 
         def next_chunk(self, **_kwargs):
-            self.output.write(b"image-bytes")
+            self.output.write(image_bytes)
             return None, True
 
     monkeypatch.setattr(vision, "get_engine", lambda: FakeEngine())

@@ -16,6 +16,13 @@ from typing import Any, Iterator
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaIoBaseDownload
 
+from backend.app.image_formats import (
+    ImageValidationError,
+    SUPPORTED_PIL_FORMATS,
+    register_heif_support,
+    validate_image_file,
+)
+
 logger = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -223,7 +230,14 @@ class FaceEngine:
             ) from error
 
         try:
+            register_heif_support()
+        except ImageValidationError as error:
+            raise VisionUnavailable(str(error)) from error
+
+        try:
             with Image.open(image_path) as source:
+                if (source.format or "").upper() not in SUPPORTED_PIL_FORMATS:
+                    raise ImageProcessingError("Drive file is not a supported image format.")
                 width, height = source.size
                 if width <= 0 or height <= 0 or width * height > MAX_IMAGE_PIXELS:
                     raise ImageProcessingError(
@@ -665,6 +679,14 @@ def process_drive_photo(
         ) as temporary:
             temp_path = temporary.name
         sha256 = _download_drive_image(service, item, Path(temp_path))
+        try:
+            validate_image_file(
+                Path(temp_path),
+                str(item.get("name", "")),
+                str(item.get("mimeType", "")),
+            )
+        except ImageValidationError as error:
+            raise ImageProcessingError(str(error)) from error
         faces = engine.embed_image(Path(temp_path))
         usable_faces = sum(face.embedding is not None for face in faces)
         low_quality_faces = sum(face.quality == "low_quality" for face in faces)

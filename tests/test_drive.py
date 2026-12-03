@@ -53,6 +53,18 @@ class FakeDriveFiles:
                         "size": "456",
                     },
                     {
+                        "id": "photo-four",
+                        "name": "iphone.heic",
+                        "mimeType": "image/heic",
+                        "size": "321",
+                    },
+                    {
+                        "id": "unsafe-svg",
+                        "name": "unsafe.svg",
+                        "mimeType": "image/svg+xml",
+                        "size": "100",
+                    },
+                    {
                         "id": "not-an-image",
                         "name": "notes.txt",
                         "mimeType": "text/plain",
@@ -114,9 +126,10 @@ def test_recursive_drive_scan_handles_nested_folders_and_pages() -> None:
     )
     by_id = {image["id"]: image for image in images}
 
-    assert set(by_id) == {"photo-one", "photo-two", "photo-three"}
+    assert set(by_id) == {"photo-one", "photo-two", "photo-three", "photo-four"}
     assert by_id["photo-three"]["relative_path"] == "Wedding/Ceremony/couple.webp"
     assert by_id["photo-two"]["relative_path"] == "Wedding/dance.png"
+    assert by_id["photo-four"]["relative_path"] == "Wedding/iphone.heic"
     assert by_id["photo-one"]["imageMediaMetadata"] == {"width": 1200, "height": 800}
 
 
@@ -137,13 +150,13 @@ def test_index_public_folder_indexes_every_discovered_photo(monkeypatch) -> None
 
     totals = drive.index_public_folder()
 
-    assert set(processed_ids) == {"photo-one", "photo-two", "photo-three"}
+    assert set(processed_ids) == {"photo-one", "photo-two", "photo-three", "photo-four"}
     assert totals == {
-        "discovered": 3,
-        "processed": 3,
+        "discovered": 4,
+        "processed": 4,
         "unchanged": 0,
         "duplicates": 0,
-        "faces": 6,
+        "faces": 8,
         "errors": 0,
     }
 
@@ -169,8 +182,8 @@ def test_index_public_folder_rebuilds_after_listing_and_forces_reprocessing(
     totals = drive.index_public_folder(rebuild=True)
 
     assert events[0] == "clear"
-    assert set(events[1:]) == {"photo-one", "photo-two", "photo-three"}
-    assert totals["processed"] == 3
+    assert set(events[1:]) == {"photo-one", "photo-two", "photo-three", "photo-four"}
+    assert totals["processed"] == 4
 
 
 def test_index_rebuild_does_not_clear_until_drive_listing_succeeds(monkeypatch) -> None:
@@ -208,8 +221,8 @@ def test_indexing_counts_errors_and_returns_failure_summary(monkeypatch) -> None
 
     totals = drive.index_public_folder()
 
-    assert totals["discovered"] == 3
-    assert totals["errors"] == 3
+    assert totals["discovered"] == 4
+    assert totals["errors"] == 4
 
 
 def test_public_drive_links_encode_file_ids() -> None:

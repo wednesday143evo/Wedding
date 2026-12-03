@@ -1,6 +1,7 @@
 # Wedding Photo Finder
 
-A local FastAPI app that lets a guest take or upload a **single-face selfie**,
+A local FastAPI app that lets a guest take or upload a **single-face selfie**
+(JPEG, PNG, WebP, HEIC or HEIF),
 then searches indexed wedding photos with OpenCV YuNet face detection and
 ArcFace ResNet100 ONNX embeddings. A wedding photo is returned if **any face in it** matches, so group
 photos are supported. Selfies are temporary and are deleted after matching.
@@ -20,9 +21,11 @@ key in frontend files or share it in chat.
 
 ## Guest photo uploads
 
-The "Upload Photos to Wedding Gallery" section sends selected images
-sequentially through the backend (one request at a time, up to 30 images per
-batch and 10 MB per image). The backend forwards them to a Google Apps Script
+The "Upload Photos to Wedding Gallery" section sends selected JPEG, PNG, WebP,
+HEIC or HEIF images sequentially through the backend (one request at a time, up
+to 30 images per batch and 10 MB per image). The backend verifies the decoded
+image format and rejects unsupported or mismatched file types before forwarding
+them to a Google Apps Script
 web app, avoiding browser CORS restrictions. The script should accept JSON
 containing `filename`, `mimeType`, and `base64`, then return JSON with
 `{ "status": "success" }` when an upload succeeds. The endpoint controls where
@@ -60,9 +63,10 @@ From the project root, run:
 py -3.12 tools/index_public_drive.py
 ```
 
-The script recursively lists image files in the configured folder and its
-subfolders, downloads each image for local indexing, and saves embeddings in
-SQLite. Re-running it skips unchanged photos. To force reprocessing of the current
+The script recursively lists JPEG, PNG, WebP, HEIC and HEIF files in the
+configured folder and its subfolders, downloads each image for local indexing,
+and saves embeddings in SQLite. Re-running it skips unchanged photos. To force
+reprocessing of the current
 Drive files without clearing removed-file records:
 
 ```powershell

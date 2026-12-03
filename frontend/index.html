@@ -384,14 +384,15 @@
               <button class="button button-outline" id="cancel-selfie-camera" type="button">Cancel</button>
             </div>
           </section>
-          <input class="file-input" id="selfie-file" name="selfie" type="file" accept="image/jpeg,image/png,image/webp">
+          <input class="file-input" id="selfie-file" name="selfie" type="file"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif">
           <label class="upload-zone" for="selfie-file" id="upload-zone">
             <span class="upload-preview is-hidden" id="upload-preview-wrap">
               <img id="selfie-preview" alt="Preview of the selected selfie">
             </span>
             <span class="upload-icon" id="upload-icon" aria-hidden="true">↑</span>
             <span class="upload-title" id="upload-title">Choose a selfie photo</span>
-            <span class="upload-subtitle" id="upload-subtitle">JPG, PNG or WebP · up to 10 MB</span>
+            <span class="upload-subtitle" id="upload-subtitle">JPG, PNG, WebP or HEIC/HEIF · up to 10 MB</span>
           </label>
           <p class="form-message" id="file-message" role="status" aria-live="polite"></p>
           <label class="consent-row" for="face-consent">
@@ -468,7 +469,8 @@
       <p class="wedding-upload-copy">
         Share up to 30 moments at a time. Photos upload one at a time, with live progress as each finishes.
       </p>
-      <input class="file-input" id="wedding-photo-files" name="photos" type="file" accept="image/*" multiple>
+      <input class="file-input" id="wedding-photo-files" name="photos" type="file"
+        accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" multiple>
       <label class="upload-zone wedding-upload-zone" for="wedding-photo-files">
         <span class="upload-icon" aria-hidden="true">↑</span>
         <span class="upload-title" id="wedding-photo-selection">Choose wedding photos</span>

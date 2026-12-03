@@ -9,9 +9,10 @@ from urllib.parse import quote
 from googleapiclient.discovery import Resource, build
 from googleapiclient.errors import HttpError
 
+from backend.app.image_formats import SUPPORTED_IMAGE_MIME_TYPES
+
 logger = logging.getLogger(__name__)
 
-IMAGE_MIME_PREFIX = "image/"
 FOLDER_MIME_TYPE = "application/vnd.google-apps.folder"
 MAX_DRIVE_PAGE_SIZE = 1000
 
@@ -102,7 +103,7 @@ def _iter_images(
                 mime_type = str(entry.get("mimeType", ""))
                 if mime_type == FOLDER_MIME_TYPE:
                     pending.append((str(entry["id"]), f"{parent_path}/{entry['name']}"))
-                elif mime_type.startswith(IMAGE_MIME_PREFIX):
+                elif mime_type in SUPPORTED_IMAGE_MIME_TYPES:
                     entry["relative_path"] = f"{parent_path}/{entry['name']}"
                     yield entry
             page_token = listing.get("nextPageToken")

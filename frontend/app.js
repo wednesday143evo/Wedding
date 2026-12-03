@@ -39,6 +39,31 @@ let cameraStream = null;
 const GALLERY_PAGE_SIZE = 24;
 const MAX_WEDDING_PHOTO_BATCH_SIZE = 30;
 const MAX_WEDDING_PHOTO_SIZE_BYTES = 10 * 1024 * 1024;
+const SUPPORTED_IMAGE_MIMES = new Map([
+  ["image/jpeg", "jpeg"],
+  ["image/png", "png"],
+  ["image/webp", "webp"],
+  ["image/heic", "heif"],
+  ["image/heif", "heif"],
+]);
+const SUPPORTED_IMAGE_EXTENSIONS = new Map([
+  ["jpg", ["image/jpeg", "jpeg"]],
+  ["jpeg", ["image/jpeg", "jpeg"]],
+  ["png", ["image/png", "png"]],
+  ["webp", ["image/webp", "webp"]],
+  ["heic", ["image/heic", "heif"]],
+  ["heif", ["image/heif", "heif"]],
+]);
+
+function supportedImageMimeType(file) {
+  const extension = file.name.split(".").pop()?.toLowerCase();
+  const extensionInfo = SUPPORTED_IMAGE_EXTENSIONS.get(extension);
+  if (!extensionInfo) return null;
+
+  const fileType = file.type.trim().toLowerCase();
+  if (!fileType || fileType === "application/octet-stream") return extensionInfo[0];
+  return SUPPORTED_IMAGE_MIMES.get(fileType) === extensionInfo[1] ? fileType : null;
+}
 
 function readFileAsDataUrl(file) {
   return new Promise((resolve, reject) => {
@@ -69,9 +94,9 @@ async function uploadWeddingPhotos() {
     weddingPhotoStatus.dataset.state = "error";
     return;
   }
-  const invalidFile = files.find(
-    (file) => !file.type.startsWith("image/") || file.type === "image/svg+xml",
-  );
+  const fileMimeTypes = files.map(supportedImageMimeType);
+  const invalidFileIndex = fileMimeTypes.findIndex((mimeType) => !mimeType);
+  const invalidFile = invalidFileIndex === -1 ? null : files[invalidFileIndex];
   if (invalidFile) {
     weddingPhotoStatus.textContent = `Choose a supported image file for ${invalidFile.name}.`;
     weddingPhotoStatus.dataset.state = "error";
@@ -105,7 +130,7 @@ async function uploadWeddingPhotos() {
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify({
           filename: file.name,
-          mimeType: file.type,
+          mimeType: fileMimeTypes[index],
           base64: base64Data,
         }),
       });
@@ -322,13 +347,12 @@ function handleSelfieSelection() {
     document.querySelector("#upload-preview-wrap").classList.add("is-hidden");
     document.querySelector("#upload-icon").classList.remove("is-hidden");
     document.querySelector("#upload-title").textContent = "Choose a selfie photo";
-    document.querySelector("#upload-subtitle").textContent = "JPG, PNG or WebP · up to 10 MB";
+    document.querySelector("#upload-subtitle").textContent = "JPG, PNG, WebP or HEIC/HEIF · up to 10 MB";
     updateUploadState();
     return;
   }
-  const validTypes = ["image/jpeg", "image/png", "image/webp"];
-  if (!validTypes.includes(file.type)) {
-    showMessage(message, "Choose a JPG, PNG or WebP image.");
+  if (!supportedImageMimeType(file)) {
+    showMessage(message, "Choose a JPEG, PNG, WebP or HEIC/HEIF image.");
     selfieInput.value = "";
     updateUploadState();
     return;
@@ -654,7 +678,7 @@ document.querySelector("#delete-gallery-data").addEventListener("click", (event)
 weddingPhotoInput.addEventListener("change", () => {
   const count = weddingPhotoInput.files.length;
   const invalidFile = Array.from(weddingPhotoInput.files).find(
-    (file) => !file.type.startsWith("image/") || file.type === "image/svg+xml",
+    (file) => !supportedImageMimeType(file),
   );
   const oversizedFile = Array.from(weddingPhotoInput.files).find(
     (file) => file.size > MAX_WEDDING_PHOTO_SIZE_BYTES,

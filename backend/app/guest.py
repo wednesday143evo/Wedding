@@ -35,6 +35,10 @@ from starlette.background import BackgroundTask
 from starlette.concurrency import run_in_threadpool
 
 from backend.app import vision
+from backend.app.image_formats import (
+    ImageValidationError,
+    validate_image_bytes,
+)
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api", tags=["guest-matching"])
@@ -405,25 +409,15 @@ def delete_guest_data(user_id: str) -> dict[str, int]:
     return {"deleted_searches": int(searches), "deleted_consent_records": int(consents)}
 
 
-def _validate_selfie(path: Path) -> None:
+def _validate_selfie(
+    path: Path,
+    filename: str,
+    mime_type: str | None,
+) -> None:
     try:
-        from PIL import Image, UnidentifiedImageError
-
-        with Image.open(path) as image:
-            if image.format not in {"JPEG", "PNG", "WEBP"}:
-                raise vision.ImageProcessingError("Upload a JPEG, PNG or WebP selfie.")
-            width, height = image.size
-            if width <= 0 or height <= 0 or width * height > vision.MAX_IMAGE_PIXELS:
-                raise vision.ImageProcessingError(
-                    "Selfie dimensions exceed the safe 50-megapixel limit."
-                )
-            image.verify()
-    except vision.ImageProcessingError:
-        raise
-    except (UnidentifiedImageError, OSError, ValueError) as error:
-        raise vision.ImageProcessingError(
-            "The selfie is not a valid, decodable JPEG, PNG or WebP image."
-        ) from error
+        validate_image_bytes(path.read_bytes(), filename, mime_type)
+    except ImageValidationError as error:
+        raise vision.ImageProcessingError(str(error)) from error
 
 
 def _process_guest_search(search_id: str, user_id: str, selfie_path: str) -> None:
@@ -508,7 +502,12 @@ async def submit_guest_selfie(
             os.fsync(temporary.fileno())
         if total == 0:
             raise HTTPException(status_code=422, detail="Choose a selfie image to continue.")
-        await run_in_threadpool(_validate_selfie, Path(temp_path))
+        await run_in_threadpool(
+            _validate_selfie,
+            Path(temp_path),
+            selfie.filename or "",
+            selfie.content_type,
+        )
         try:
             search_id = await run_in_threadpool(
                 create_guest_search, guest.user_id, consent_version
@@ -625,7 +624,7 @@ def _download_verified_match(
         ) from None
     if metadata.get("id") != match["drive_file_id"]:
         raise HTTPException(status_code=502, detail="Could not verify a matched Drive photo.")
-    if not str(metadata.get("mimeType", "")).startswith("image/"):
+    if str(metadata.get("mimeType", "")).strip().lower() not in drive.SUPPORTED_IMAGE_MIME_TYPES:
         raise HTTPException(status_code=404, detail="A matched Drive item is no longer an image.")
     try:
         size = int(metadata["size"]) if metadata.get("size") is not None else None

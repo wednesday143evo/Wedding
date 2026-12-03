@@ -7,6 +7,7 @@ import json
 import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
+from PIL import Image
 
 from backend.app import uploads
 from backend.app.main import app
@@ -17,10 +18,12 @@ client = TestClient(app)
 
 
 def _payload() -> dict[str, str]:
+    image = io.BytesIO()
+    Image.new("RGB", (4, 4), color=(150, 100, 80)).save(image, format="JPEG")
     return {
         "filename": r"C:\photos\wedding.jpg",
         "mimeType": "image/jpeg",
-        "base64": base64.b64encode(b"test photo").decode("ascii"),
+        "base64": base64.b64encode(image.getvalue()).decode("ascii"),
     }
 
 
@@ -62,6 +65,37 @@ def test_gallery_upload_rejects_unsupported_or_invalid_data(
     )
     payload = _payload()
     payload[field] = value
+
+    response = client.post("/api/gallery/upload", json=payload)
+
+    assert response.status_code == 422
+
+
+def test_gallery_upload_rejects_mime_and_extension_mismatches(monkeypatch) -> None:
+    monkeypatch.setattr(
+        uploads,
+        "_forward_upload",
+        lambda _payload: pytest.fail("Invalid uploads must not be forwarded"),
+    )
+    payload = _payload()
+    payload["mimeType"] = "image/png"
+
+    response = client.post("/api/gallery/upload", json=payload)
+
+    assert response.status_code == 422
+
+
+def test_gallery_upload_rejects_non_image_payloads_even_with_image_mime(
+    monkeypatch,
+) -> None:
+    monkeypatch.setattr(
+        uploads,
+        "_forward_upload",
+        lambda _payload: pytest.fail("Invalid uploads must not be forwarded"),
+    )
+    payload = _payload()
+    payload["filename"] = "malware.jpg"
+    payload["base64"] = base64.b64encode(b"MZ executable").decode("ascii")
 
     response = client.post("/api/gallery/upload", json=payload)
 
