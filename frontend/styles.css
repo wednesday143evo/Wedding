@@ -240,7 +240,7 @@ h2 { color: var(--burgundy); font: 400 clamp(35px, 4vw, 53px)/1.18 var(--serif);
 .camera-controls { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
 .camera-controls .button { min-height: 40px; padding: 9px 14px; font-size: 10px; }
 .upload-zone { display: flex; min-height: 130px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; border: 1px dashed #cdbfae; background: #fbf8f3; cursor: pointer; text-align: center; }
-.upload-zone:focus-within, .upload-zone:hover { border-color: var(--gold); background: #f9f2e9; }
+.upload-zone:focus-within, .upload-zone:hover, .upload-zone.is-dragover { border-color: var(--gold); background: #f9f2e9; }
 .upload-icon { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-size: 16px; }
 .upload-title { color: var(--burgundy); font-size: 10px; font-weight: 600; }
 .upload-subtitle { color: var(--muted); font-size: 8px; }

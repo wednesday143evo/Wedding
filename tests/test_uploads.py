@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from backend.app import uploads
+from backend.app.image_formats import register_heif_support
 from backend.app.main import app
 from backend.app.middleware import MAX_GALLERY_UPLOAD_REQUEST_BODY_BYTES
 
@@ -139,3 +140,95 @@ def test_forward_upload_rejects_non_google_script_override(monkeypatch) -> None:
         uploads._configured_script_url()
 
     assert error.value.status_code == 500
+
+
+def test_gallery_upload_accepts_multipart_form_data_and_preserves_heic_filename(
+    monkeypatch,
+) -> None:
+    register_heif_support()
+    image = io.BytesIO()
+    Image.new("RGB", (4, 4), color=(150, 100, 80)).save(image, format="HEIF")
+    heic_bytes = image.getvalue()
+    forwarded: list[dict[str, str]] = []
+    monkeypatch.setattr(
+        uploads,
+        "_forward_upload",
+        lambda payload: forwarded.append(payload) or {"status": "success"},
+    )
+
+    response = client.post(
+        "/api/gallery/upload",
+        files={"file": ("IMG_2048.HEIC", heic_bytes, "image/heic")},
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "success"}
+    assert forwarded == [
+        {
+            "filename": "IMG_2048.HEIC",
+            "mimeType": "image/heic",
+            "base64": base64.b64encode(heic_bytes).decode("ascii"),
+        }
+    ]
+
+
+def test_gallery_upload_multipart_infers_mime_when_octet_stream(monkeypatch) -> None:
+    image = io.BytesIO()
+    Image.new("RGB", (4, 4), color=(150, 100, 80)).save(image, format="JPEG")
+    jpeg_bytes = image.getvalue()
+    forwarded: list[dict[str, str]] = []
+    monkeypatch.setattr(
+        uploads,
+        "_forward_upload",
+        lambda payload: forwarded.append(payload) or {"status": "success"},
+    )
+
+    response = client.post(
+        "/api/gallery/upload",
+        files={"file": ("mobile_photo.jpg", jpeg_bytes, "application/octet-stream")},
+    )
+
+    assert response.status_code == 200
+    assert forwarded == [
+        {
+            "filename": "mobile_photo.jpg",
+            "mimeType": "image/jpeg",
+            "base64": base64.b64encode(jpeg_bytes).decode("ascii"),
+        }
+    ]
+
+
+def test_gallery_upload_multipart_rejects_empty_and_mismatched_files(monkeypatch) -> None:
+    monkeypatch.setattr(
+        uploads,
+        "_forward_upload",
+        lambda _payload: pytest.fail("Invalid uploads must not be forwarded"),
+    )
+
+    empty_response = client.post(
+        "/api/gallery/upload",
+        files={"file": ("empty.jpg", b"", "image/jpeg")},
+    )
+    mismatch_response = client.post(
+        "/api/gallery/upload",
+        files={"file": ("malware.jpg", b"MZ executable", "image/jpeg")},
+    )
+
+    assert empty_response.status_code == 422
+    assert mismatch_response.status_code == 422
+
+
+def test_gallery_upload_multipart_rejects_oversized_file(monkeypatch) -> None:
+    monkeypatch.setattr(
+        uploads,
+        "_forward_upload",
+        lambda _payload: pytest.fail("Oversized uploads must not be forwarded"),
+    )
+    monkeypatch.setattr(uploads, "MAX_GALLERY_IMAGE_BYTES", 16)
+
+    response = client.post(
+        "/api/gallery/upload",
+        files={"file": ("large.jpg", b"x" * 17, "image/jpeg")},
+    )
+
+    assert response.status_code == 413
